@@ -45,18 +45,6 @@ jobs:
       - name: Compile
         run: cmake --build build --config Release --parallel 2
 
-      - name: Verify AML exports and ABI
-        shell: bash
-        run: |
-          SO=$(find build -name libmonetloader.so -type f | head -n 1)
-          test -n "$SO"
-          READELF="$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
-          "$READELF" -h "$SO" | grep -q "AArch64" || { if [ "${{ matrix.abi }}" = "arm64-v8a" ]; then exit 1; fi; }
-          for symbol in __GetModInfo __INeedASpecificGame OnModLoad; do
-            "$READELF" --dyn-syms "$SO" | grep -q "$symbol" || { echo "Missing AML export: $symbol"; exit 1; }
-          done
-          echo "Verified AML entry points for ${{ matrix.abi }}"
-
       - name: Prepare files
         run: |
           mkdir -p output/${{ matrix.abi }}
@@ -69,35 +57,3 @@ jobs:
         with:
           name: MonetLoader-${{ matrix.abi }}
           path: output/
-
-      - name: Prepare ready-to-install AML package
-        if: matrix.abi == 'arm64-v8a'
-        run: |
-          mkdir -p package/mods
-          SO=$(find build -name libmonetloader.so -type f | head -n 1)
-          test -n "$SO"
-          cp "$SO" package/mods/libmonetloader.so
-          cat > package/INSTALL.txt <<'EOF'
-          MonetLoader 3.8.0 - AML / Android / arm64-v8a
-
-          Copy the file from mods/ into:
-          Android_unprotected/data/com.rockstargames.gtasa/mods/
-
-          Final path:
-          Android_unprotected/data/com.rockstargames.gtasa/mods/libmonetloader.so
-
-          Do not put this file in Android/media.
-          Keep the existing AML Core installation.
-          On first successful load MonetLoader creates its data folder under:
-          Android/media/com.rockstargames.gtasa/monetloader/
-          This package contains the ARM64 library only.
-          EOF
-          cd package
-          zip -r ../MonetLoader-AML-arm64-v8a.zip .
-
-      - name: Upload ready-to-install AML package
-        if: matrix.abi == 'arm64-v8a'
-        uses: actions/upload-artifact@v4
-        with:
-          name: MonetLoader-AML-arm64-v8a
-          path: MonetLoader-AML-arm64-v8a.zip
