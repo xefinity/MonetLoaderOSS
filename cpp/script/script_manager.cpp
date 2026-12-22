@@ -677,7 +677,7 @@ void lua::script_manager::register_script_info_functions(script& s)
       "this", sol::readonly_property([&s = s]() { return s.info; }),
       "name", sol::readonly(&script::lua_info::name),
       "description", sol::readonly(&script::lua_info::description),
-      "version_num", sol::readonly(&script::lua_info::version_number),
+      "version_num", sol::readonly_property([](script::lua_info& self) { return self.version_number; }),
       "version", sol::readonly(&script::lua_info::version),
       "authors", sol::readonly_property([](script::lua_info& self, sol::this_state state) {
         sol::table authors { state, sol::new_table { static_cast<int>(self.authors.size()) } };
