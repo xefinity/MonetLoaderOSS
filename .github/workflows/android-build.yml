@@ -51,13 +51,9 @@ jobs:
           SO=$(find build -name libmonetloader.so -type f | head -n 1)
           test -n "$SO"
           cp "$SO" output/${{ matrix.abi }}/
-          cp "lib/lua/bin/${{ matrix.abi }}/shared_release/libluajit-5.1.so" output/${{ matrix.abi }}/
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: MonetLoader-${{ matrix.abi }}
           path: output/
-# Rebuild after Android source fix
-
-# Rebuild after Lua property compatibility fix
