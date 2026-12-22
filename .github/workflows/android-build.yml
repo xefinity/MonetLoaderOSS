@@ -58,3 +58,4 @@ jobs:
         with:
           name: MonetLoader-${{ matrix.abi }}
           path: output/
+# Rebuild after Android source fix
