@@ -507,10 +507,10 @@ jobject jni_load_dex(JNIEnv* env, void* data, std::size_t length)
 
     do {
         file_path = base_path /
-            randutils::string(
+            (randutils::string(
                 10,
                 "0123456789ABCDEFGHIKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
-            ) + ".dex";
+            ) + ".dex");
     } while (std::filesystem::exists(file_path));
 
     std::FILE* fp = std::fopen(file_path.c_str(), "wb");
