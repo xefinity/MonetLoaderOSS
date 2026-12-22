@@ -702,7 +702,7 @@ void lua::script_manager::register_script_info_functions(script& s)
       "directory", sol::readonly(&script::lua_info::directory),
       "frozen", sol::var(false),
       "dead", sol::readonly_property(&script::lua_info::get_dead),
-      "id", sol::readonly(&script::lua_info::id),
+      "id", sol::readonly_property([](script::lua_info& self) { return self.id; }),
       "url", sol::readonly(&script::lua_info::url),
       "properties", sol::readonly_property([](sol::this_state state, script::lua_info& self) {
         sol::table properties { state, sol::new_table { static_cast<int>(self.properties.size()) } };
