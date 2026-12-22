@@ -21,6 +21,7 @@
 #include "script/script_manager.h"
 #include "utils/android.h"
 #include <chrono>
+#include <mutex>
 #include <dlfcn.h>
 #include <jni.h>
 #include <spdlog/spdlog.h>
@@ -492,16 +493,22 @@ void init_thread()
 
 void do_preinit()
 {
-  andutils::init();
-  file_manager::init();
-  bass_manager::init();
-  logger::init();
-  compat::init();
+  // JNI_OnLoad and AML_ENTRYPOINT can both reach this function for the
+  // same shared library. Initialize the loader only once; otherwise two
+  // init paths/threads may race and install the same hooks more than once.
+  static std::once_flag preinit_once;
+  std::call_once(preinit_once, [] {
+    andutils::init();
+    file_manager::init();
+    bass_manager::init();
+    logger::init();
+    compat::init();
 
-  if (!check_libs_loaded())
-    std::thread { init_thread }.detach(); // Do async loading
-  else
-    do_init(); // Do sync loading
+    if (!check_libs_loaded())
+      std::thread { init_thread }.detach(); // Do async loading
+    else
+      do_init(); // Do sync loading
+  });
 }
 }
 

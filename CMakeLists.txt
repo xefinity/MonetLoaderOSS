@@ -34,8 +34,8 @@ include_directories(${PROJECT_SOURCE_DIR}/lib/lua)
 add_subdirectory(lib/spdlog)
 target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog)
 
-# LuaJIT
-set(LUAJIT_SHARED ON)
+# LuaJIT: link the static archive into libmonetloader.so
+set(LUAJIT_SHARED OFF)
 
 if(LUAJIT_SHARED)
     set(LUAJIT_SUFFIX .so)
@@ -60,6 +60,10 @@ add_subdirectory(lib/libressl)
 target_link_libraries(${PROJECT_NAME} PRIVATE crypto ssl tls)
 
 # ------ Project sources ------
+if(ANDROID_ABI STREQUAL "arm64-v8a")
+    target_sources(${PROJECT_NAME} PRIVATE cpp/android_stdio_compat.cpp)
+endif()
+
 include(lib/CMakeLists.txt)
 include(cpp/CMakeLists.txt)
 

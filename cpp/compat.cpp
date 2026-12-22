@@ -14,29 +14,28 @@
 namespace {
 void set_default_profile(rapidjson::Document& doc)
 {
-  doc["gtasa_name"].SetString("libGTASA.so", doc.GetAllocator());
-  doc["compat_scripts"].SetArray();
+  doc.SetObject();
+  auto& a = doc.GetAllocator();
+
+  doc.AddMember(rapidjson::Value("gtasa_name", a), rapidjson::Value("libGTASA.so", a), a);
+  doc.AddMember(rapidjson::Value("compat_scripts", a), rapidjson::Value(rapidjson::kArrayType), a);
 
 #if INTPTR_MAX == INT64_MAX
-  doc["profile_name"].SetString("default GTA:2.1 SAMP:NULL", doc.GetAllocator());
-  doc["samp_name"] = "";
-  doc["receiveignorerpc_pattern"] = "";
-  doc["cnetgame_ctor_pattern"] = "";
-  doc["rakclientinterface_netgame_offset"] = 0;
-  doc["use_samp_touch_workaround"] = false;
-  doc["nveventinsertnewest_offset"] = 0x0;
+  doc.AddMember(rapidjson::Value("profile_name", a), rapidjson::Value("default GTA:2.1 SAMP:NULL", a), a);
+  doc.AddMember(rapidjson::Value("samp_name", a), rapidjson::Value("", a), a);
+  doc.AddMember(rapidjson::Value("receiveignorerpc_pattern", a), rapidjson::Value("", a), a);
+  doc.AddMember(rapidjson::Value("cnetgame_ctor_pattern", a), rapidjson::Value("", a), a);
+  doc.AddMember(rapidjson::Value("rakclientinterface_netgame_offset", a), rapidjson::Value(0), a);
+  doc.AddMember(rapidjson::Value("use_samp_touch_workaround", a), rapidjson::Value(false), a);
+  doc.AddMember(rapidjson::Value("nveventinsertnewest_offset", a), rapidjson::Value(0), a);
 #else
-  doc["profile_name"].SetString("default GTA:2.0 SAMP:ARZ-15.0.8", doc.GetAllocator());
-  doc["samp_name"].SetString("libsamp.so", doc.GetAllocator());
-  doc["receiveignorerpc_pattern"].SetString(
-      "F0B503AF2DE900????B004460068C16A20468847",
-      doc.GetAllocator());
-  doc["cnetgame_ctor_pattern"].SetString(
-      "F0B503AF2DE9000788B00D46????9146????0446002079447A44",
-      doc.GetAllocator());
-  doc["rakclientinterface_netgame_offset"] = 528;
-  doc["use_samp_touch_workaround"] = true;
-  doc["nveventinsertnewest_offset"] = 0x27C4F0;
+  doc.AddMember(rapidjson::Value("profile_name", a), rapidjson::Value("default GTA:2.0 SAMP:ARZ-15.0.8", a), a);
+  doc.AddMember(rapidjson::Value("samp_name", a), rapidjson::Value("libsamp.so", a), a);
+  doc.AddMember(rapidjson::Value("receiveignorerpc_pattern", a), rapidjson::Value("F0B503AF2DE900????B004460068C16A20468847", a), a);
+  doc.AddMember(rapidjson::Value("cnetgame_ctor_pattern", a), rapidjson::Value("F0B503AF2DE9000788B00D46????9146????0446002079447A44", a), a);
+  doc.AddMember(rapidjson::Value("rakclientinterface_netgame_offset", a), rapidjson::Value(528), a);
+  doc.AddMember(rapidjson::Value("use_samp_touch_workaround", a), rapidjson::Value(true), a);
+  doc.AddMember(rapidjson::Value("nveventinsertnewest_offset", a), rapidjson::Value(0x27C4F0), a);
 #endif
 }
 }
