@@ -60,6 +60,10 @@ add_subdirectory(lib/libressl)
 target_link_libraries(${PROJECT_NAME} PRIVATE crypto ssl tls)
 
 # ------ Project sources ------
+if(ANDROID_ABI STREQUAL "arm64-v8a")
+    target_sources(${PROJECT_NAME} PRIVATE cpp/android_stdio_compat.cpp)
+endif()
+
 include(lib/CMakeLists.txt)
 include(cpp/CMakeLists.txt)
 
