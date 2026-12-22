@@ -81,10 +81,10 @@ jobs:
           MonetLoader 3.8.0 - AML / Android / arm64-v8a
 
           Copy the file from mods/ into:
-          Android/data/com.rockstargames.gtasa/mods/
+          Android_unprotected/data/com.rockstargames.gtasa/mods/
 
           Final path:
-          Android/data/com.rockstargames.gtasa/mods/libmonetloader.so
+          Android_unprotected/data/com.rockstargames.gtasa/mods/libmonetloader.so
 
           Do not put this file in Android/media.
           Keep the existing AML Core installation.
