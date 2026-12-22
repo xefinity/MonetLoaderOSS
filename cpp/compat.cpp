@@ -14,6 +14,9 @@
 namespace {
 void set_default_profile(rapidjson::Document& doc)
 {
+  // Reset the document before writing members. A freshly constructed or
+  // failed-to-parse RapidJSON Document is null, not an object.
+  doc.SetObject();
   doc["gtasa_name"].SetString("libGTASA.so", doc.GetAllocator());
   doc["compat_scripts"].SetArray();
 
