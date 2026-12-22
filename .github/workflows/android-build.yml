@@ -47,10 +47,10 @@ jobs:
 
       - name: Prepare files
         run: |
-          mkdir -p output/${{ matrix.abi }}
+          mkdir -p output
           SO=$(find build -name libmonetloader.so -type f | head -n 1)
           test -n "$SO"
-          cp "$SO" output/${{ matrix.abi }}/
+          cp "$SO" output/libmonetloader.so
           if readelf -d "$SO" | grep -q 'libc++_shared.so'; then
             echo "Unexpected dependency: libc++_shared.so"
             exit 1
